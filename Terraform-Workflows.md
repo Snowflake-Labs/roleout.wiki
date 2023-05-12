@@ -66,3 +66,13 @@ You can either start with an existing Roleout project file or allow the tool to 
 11. Make sure everything is saved and committed to Git.
 
 ## Making Changes
+
+Over time you will most likely want to add or change objects like databases, warehouses, and roles. You will probably also want to change access levels. You can do this easily by following the steps below:
+1. Open your Roleout project and make the changes you want.
+2. Save the project file (and ideally commit to Git).
+3. Download the deployment files and overwrite your existing .tf files.
+4. Run `terraform init -upgrade` in case there has been an update to the provider version number.
+5. If you have added objects to your project that already existed in your account, run `roleout-cli terraform import -c 'Your Roleout Project.yml'` which will attempt to import your defined objects to the Terraform state. By default this will not attempt to import access roles and their grants as they usually won't exist. To import those as well, add the `--importAccess` flag.
+6. Run `terraform plan -out plan` and check the plan for accuracy. It may be useful to run `terraform show -no-colors plan > readable_plan` and open the `readable_plan` file in an editor to see everything more easily.
+7. Run `terraform apply plan` and watch as Terraform provisions your Snowflake account with everything you designed in Roleout.
+8. Make sure everything is saved and committed to Git.
