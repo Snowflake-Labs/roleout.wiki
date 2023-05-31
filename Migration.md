@@ -4,7 +4,7 @@ If you're using SQL and not Terraform, there are no additional steps needed to s
 If you are using Terraform, there are a few things to know and steps you need to follow after upgrading from Roleout v1.x to v2.x:
 
 ### Important Information
-Roleout v1.x used custom Terraform modules to implement "GRANT ALL ON [objects] IN SCHEMA" because that functionality did not previously exist in the Terraform provider. However version 0.64.0 of the Snowflake Terraform provider introduced the `on_all` parameter to all applicable schema object grant resources. Roleout v2 uses this native `on_all` functionality and no longer includes custom modules.
+Roleout v1 used custom Terraform modules to implement "GRANT ALL ON [objects] IN SCHEMA" because that functionality did not previously exist in the Terraform provider. However version 0.64.0 of the Snowflake Terraform provider introduced the `on_all` parameter to all applicable schema object grant resources. Roleout v2 uses this native `on_all` functionality and no longer includes custom modules.
 
 Roleout v2 also fixes some resource dependency issues with ownership grants in the generated Terraform code. Because of the restrictions around changing ownership when future grants exist in a schema, you will need to run a SQL script to revoke existing future grants before a `terraform apply` can fully succeed. Instructions are in the steps below.
 
