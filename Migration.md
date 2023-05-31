@@ -17,7 +17,7 @@ If you have created any custom Terraform resources alongside the Roleout resourc
 2) Run `terraform init -upgrade` to update to the new version of the Snowflake Terraform provider and uninstall the deleted modules.
 3) Run `terraform plan -out plan` and examine the output to make sure you are comfortable with the changes.
 4) Run `terraform apply plan`. You will likely see several failures related to ownership grants.
-5) To fix the ownership grants, use the `roleout-cli` executable to generate a SQL script like so: `roleout-cli revokeFutureGrants -ownershipOnly -c <Your Roleout Project File.yml>`.
+5) To fix the ownership grants, use the `roleout-cli` executable to generate a SQL script like so: `roleout-cli revokeFutureGrants --ownershipOnly -c <Your Roleout Project File.yml>`.
 6) Run the SQL commands created in the previous step. Be aware that this will revoke all future grants in your Roleout-managed schemas, and we will put the correct grants in place in the next step.
 7) Rerun the `terraform plan -out plan` and `terraform apply plan` commands. You should see ownership grants being updated in-place.
 
