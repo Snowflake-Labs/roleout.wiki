@@ -8,6 +8,10 @@ Roleout v1 used custom Terraform modules to implement "GRANT ALL ON [objects] IN
 
 Roleout v2 also fixes some resource dependency issues with ownership grants in the generated Terraform code. Because of the restrictions around changing ownership when future grants exist in a schema, you will need to run a SQL script to revoke existing future grants before a `terraform apply` can fully succeed. Instructions are in the steps below.
 
+If you have created any custom Terraform resources alongside the Roleout resources in your Terraform project, be aware that Roleout v2 updates to version 0.64.0 of the Snowflake Terraform provider. This update may or may not be compatible with your custom resources.
+
+**If at all possible, test the updated Terraform resources in a non-production Snowflake account before attempting the update in production.**
+
 ### Migration Steps
 1) Open your project file in the new version of Roleout and generate new Terraform files from the "Deploy" page. Overwrite your existing Terraform files with these new ones as usual, but **also delete the modules Roleout placed in the modules/ folder previously**. v2.x of Roleout no longer uses custom modules for "GRANT ALL" current grants, and instead uses the new "on_all" grant resource parameter from the Snowflake Terraform provider 0.64.0.
 2) Run `terraform init -upgrade` to update to the new version of the Snowflake Terraform provider and uninstall the deleted modules.
