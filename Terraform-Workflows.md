@@ -44,7 +44,7 @@
 11a. Extract your Terraform resource files to a new folder. Ideally this should be a Git repository.
 11b. In your CLI, run `terraform init` to download the Snowflake provider and initialize Terraform.
 11c. Make sure you have set up your environment variables appropriately to connect to your Snowflake account. See the [Snowflake provider documentation](https://registry.terraform.io/providers/Snowflake-Labs/snowflake/latest/docs) for more details.
-11d. Run `terraform plan -out plan` and check the plan for accuracy. It may be useful to run `terraform show -no-colors plan > readable_plan` and open the `readable_plan` file in an editor to see everything more easily.
+11d. Run `terraform plan -out plan` and check the plan for accuracy. It may be useful to run `terraform show -no-color plan > readable_plan` and open the `readable_plan` file in an editor to see everything more easily.
 11e. Run `terraform apply plan` and watch as Terraform provisions your Snowflake account with everything you designed in Roleout.
 
 12. Make sure to save your Roleout project file by hitting the "Save Project" button. Ideally commit this file to Git to track changes over time.
@@ -61,7 +61,7 @@ You can either start with an existing Roleout project file or allow the tool to 
 6. Download the deployment files for Terraform and extract them to the same directory as your project file.
 7. Run `terraform init` to install the Snowflake Terraform provider and initialize Terraform.
 8. Run `roleout-cli terraform import -c 'Your Roleout Project.yml'` which will attempt to import your defined objects to the Terraform state. By default this will not attempt to import access roles and their grants as they usually won't exist. To import those as well, add the `--importAccess` flag.
-9. If all went well with the import, you can now run `terraform plan -out plan`. It may be useful to run `terraform show -no-colors plan > readable_plan` and open the `readable_plan` file in an editor to see everything more easily.
+9. If all went well with the import, you can now run `terraform plan -out plan`. It may be useful to run `terraform show -no-color plan > readable_plan` and open the `readable_plan` file in an editor to see everything more easily.
 10. Run `terraform apply plan` and watch as Terraform provisions your Snowflake account with everything you designed in Roleout. Unless you made changes to the objects that already existed in your account, Terraform shouldn't change them.
 11. Make sure everything is saved and committed to Git.
 
@@ -73,6 +73,6 @@ Over time you will most likely want to add or change objects like databases, war
 3. Download the deployment files and overwrite your existing .tf files.
 4. Run `terraform init -upgrade` in case there has been an update to the provider version number.
 5. If you have added objects to your project that already existed in your account, run `roleout-cli terraform import -c 'Your Roleout Project.yml'` which will attempt to import your defined objects to the Terraform state. By default this will not attempt to import access roles and their grants as they usually won't exist. To import those as well, add the `--importAccess` flag.
-6. Run `terraform plan -out plan` and check the plan for accuracy. It may be useful to run `terraform show -no-colors plan > readable_plan` and open the `readable_plan` file in an editor to see everything more easily.
+6. Run `terraform plan -out plan` and check the plan for accuracy. It may be useful to run `terraform show -no-color plan > readable_plan` and open the `readable_plan` file in an editor to see everything more easily.
 7. Run `terraform apply plan` and watch as Terraform provisions your Snowflake account with everything you designed in Roleout.
 8. Make sure everything is saved and committed to Git.
